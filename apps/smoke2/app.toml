@@ -1,0 +1,10 @@
+# The pull-only deploy canary: same pinned image and shape as `smoke`, different
+# name, so the renderer assigns its own loopback port, Serve path, project id and
+# quota. Added 2026-11-29T12:37Z to prove SDLC #1010's remaining box -- a
+# tenant-app merge lands at /apps/<name> within 15 minutes with no inbound
+# receiver, listener, HMAC key or tag:deploy grant anywhere in the fleet.
+image = "docker.io/traefik/whoami@sha256:c4717a8d1f0134a7444e24f881160e033991f23027c6c5a9a3f8fd22e70d1d44"
+port = 80
+egress = "none"
+quota = "1G"
+env = { TZ = "UTC", PULL_ONLY_PROOF = "20261129T1237Z" }
