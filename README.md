@@ -6,7 +6,7 @@ structural, not reviewed.
 
 This repository contains no Quadlets, unit files, scripts, or anything else
 smortress executes. It contains `apps/<name>/app.toml` and, when an app needs
-secrets, `secrets.sops.json`.
+secrets, `secrets/apps.json`.
 
 ## A definition
 
@@ -33,7 +33,7 @@ could edit would make the check agree with whatever it checked. Both
 repositories are public, so the checkout is anonymous: the workflow holds no
 secret, and a PR that edits it has nothing to exfiltrate.
 
-The validator reads `secrets.sops.json` still encrypted — SOPS encrypts values only,
+The validator reads `secrets/apps.json` still encrypted — SOPS encrypts values only,
 so key names are what it checks and no identity is needed in CI.
 
 The check renders rather than only validating: the host renders before it
@@ -44,7 +44,7 @@ against the fetched commit before rendering.
 
 ## Secrets
 
-`secrets.sops.json` is a SOPS file over the platform recipients in `.sops.yaml`:
+`secrets/apps.json` is a SOPS file over the platform recipients in `.sops.yaml`:
 the operator key, the shared machine identity and the three YubiKeys. Values are
 encrypted; only the structure is plaintext.
 
