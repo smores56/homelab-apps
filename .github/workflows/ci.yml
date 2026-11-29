@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5
         with:
           repository: smores56/homelab-platform
-          ref: 41522ec2f12782a552ea3fcd07c6c4bbac0f884b
+          ref: 6b8e905b75d1fec759ce23b3773320832e7b13a4
           path: .platform
           persist-credentials: false
 
@@ -52,4 +52,4 @@ jobs:
       - name: apps schema checks
         run: |
           python3 .platform/scripts/apps-schema.py render \
-            --root . --secrets secrets.sops.json --out "$RUNNER_TEMP/render"
+            --root . --secrets secrets/apps.json --out "$RUNNER_TEMP/render"
