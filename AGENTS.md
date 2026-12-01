@@ -29,8 +29,10 @@ privileged mode, sockets, custom or host networks, published ports, users and
 SELinux options. There is no field to widen containment, and adding one is a
 `homelab-platform` change.
 
-- `image` must be a repository path with `@sha256:<64 hex>` and no tag. Resolve
-  a digest with the registry API, not by guessing.
+- `image` must be a repository path with a tag (`repo:tag`). Every tag floats:
+  the host labels the unit `AutoUpdate=registry`, so podman pulls a moved tag
+  within five minutes, restarts only that app, and rolls back the previous image
+  when the new one does not start. A digest is refused.
 - `port` is the container's own port; the platform assigns a loopback port and a
   Serve path `/apps/<name>`. An app that cannot run under a subpath is not
   deployable yet.

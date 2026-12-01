@@ -11,7 +11,7 @@ secrets, `secrets/apps.json`.
 ## A definition
 
 ```toml
-image = "docker.io/traefik/whoami@sha256:c4717a…"  # pinned by digest, no tag
+image = "docker.io/traefik/whoami:latest"          # a tag, and it floats
 port = 80                                          # the container's port
 egress = "none"                                    # or "internet"
 quota = "1G"                                       # optional, 50G ceiling
@@ -38,9 +38,9 @@ so key names are what it checks and no identity is needed in CI.
 
 The check renders rather than only validating: the host renders before it
 applies, so a tree that validates but cannot render must fail in CI, not on
-smortress with the previous revision still running. The smortress deploy still
-does not trust this check — it re-runs the same validator from its own image
-against the fetched commit before rendering.
+smortress with the previous revision still running. The host re-runs the same
+validator from its own image against the fetched commit before rendering, every
+five minutes.
 
 ## Secrets
 
