@@ -19,11 +19,11 @@ secrets = ["db-password"]                          # optional, own section only
 env = { TZ = "UTC" }                               # optional
 ```
 
-That is the whole vocabulary. There is deliberately no field for a host path, an
-extra mount, a device, a capability, privileged mode, a socket, a host or custom
-network, a published port, a user or an SELinux option, and unknown keys are
-errors. Changing what an app may do is a `homelab-platform` change — the schema,
-the renderer, the network policy and the tenant account all live there.
+That is the whole vocabulary. The closed key set and every refusal it implies —
+host paths, mounts, devices, capabilities, sockets, custom networks, published
+ports, users, SELinux options, unknown keys — are stated once in `AGENTS.md`.
+Changing what an app may do is a `homelab-platform` change: the schema, the
+renderer, the network policy and the tenant account all live there.
 
 ## The check
 
@@ -56,11 +56,6 @@ A definition may reference only secrets declared under its own `apps.<name>`
 section. The deploy creates each referenced value as a Podman secret in the
 tenant, named `app-<name>-<secret>`.
 
-The design originally called for a tenant-only age recipient whose identity
-decrypts nothing else. It is not used: the apply step runs as root and already
-holds the machine identity, so a second key would add a secret to protect
-without narrowing any path. Recorded as a delta on SDLC #726.
-
 ## Merging
 
 `main` requires a PR, the `apps-schema` check and code-owner review where
@@ -70,7 +65,9 @@ app-only PR therefore needs no human approval and auto-merges once the check
 passes; a PR that edits the check or the recipient list cannot.
 
 Signed commits are not required: the agent merges unattended, so a signature
-would attest to a key on the machine, not to human approval. What is still
-missing is the broker's ability to open a PR here — its GitHub App holds
-`contents: write` for this repository but no `pull_requests: write` — so until
-that is granted the agent cannot open the PR the rule requires.
+would attest to a key on the machine, not to human approval. The agent's path is
+a branch push, a PR and squash auto-merge from the `smores56-agent` machine user
+or a sandbox's `GH_TOKEN`: platform `docs/apps-tenant.md` records the measured
+run, and `scripts/agent-tenant-pr-probe.sh --merge` repeats it. The broker's
+GitHub App was retired on 2026-11-22, so no `pull_requests: write` grant is
+involved.
