@@ -6,4 +6,4 @@ image = "docker.io/traefik/whoami:latest"
 port = 80
 egress = "none"
 quota = "1G"
-env = { TZ = "UTC", DRAIN_PROOF = "20261122T2205Z", DRAIN_PROOF2 = "20261122T2235Z" }
+env = { TZ = "UTC" }
