@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5
         with:
           repository: smores56/homelab-platform
-          ref: 817664e37293dab35ff6d608f3b0a3c752d9c1dd
+          ref: e2b2bd88e6c694aff6279a1bb9aee45be6c2eae2
           path: .platform
           persist-credentials: false
 
