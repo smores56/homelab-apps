@@ -1,0 +1,7 @@
+# sammohr.dev's static page. The image is built from smores56/personal-site's
+# docs/ by its publish-image workflow; Caddy serves the tree on 8080, and the
+# page needs no network of its own. The public apex is the edge Caddy's job:
+# this definition only puts the app on the tenant's /apps/personal-site route.
+image = "ghcr.io/smores56/personal-site:latest"
+port = 8080
+egress = "none"
